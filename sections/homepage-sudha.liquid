@@ -1,0 +1,1228 @@
+{% liquid
+  assign product_titles = 'Sudha Virgin Coconut Oil|Sudha Cold Pressed Coconut Oil|Sudha Hair & Skin Coconut Oil|Sudha Cooking Coconut Oil' | split: '|'
+  assign product_reviews = '125|98|76|64' | split: '|'
+  assign product_prices = '499.00|449.00|499.00|449.00' | split: '|'
+  assign use_case_titles = 'Cooking Oil|Hair Care|Skin Care|Baby Massage|Daily Wellness|Traditional Rituals' | split: '|'
+  assign use_case_descriptions = 'For tasty & healthy meals|Stronger, shinier hair|Soft, radiant skin|Gentle care for your baby|For a healthy lifestyle|A trusted household staple' | split: '|'
+%}
+
+<section class="sudha-homepage">
+  <div class="sudha-homepage__hero">
+    <div class="page-width sudha-homepage__hero-inner">
+      <div class="sudha-homepage__hero-copy">
+        <div class="sudha-homepage__eyebrow">
+          <span class="sudha-homepage__eyebrow-icon">{{ 'icon-leaf.svg' | inline_asset_content }}</span>
+          {{ section.settings.hero_badge }}
+        </div>
+        <h1 class="sudha-homepage__title">
+          {{
+            section.settings.hero_heading
+            | escape
+            | newline_to_br
+            | replace: '[accent]', '<span class="sudha-homepage__title-accent">'
+            | replace: '[/accent]', '</span>'
+          }}
+        </h1>
+        <div class="sudha-homepage__intro">
+          {{ section.settings.hero_text }}
+        </div>
+        <div class="sudha-homepage__actions">
+          {% if section.settings.primary_label != blank %}
+            <a href="{{ section.settings.primary_link | default: routes.all_products_collection_url }}" class="sudha-button sudha-button--primary">
+              <span>{{ section.settings.primary_label }}</span>
+              <span class="sudha-button__arrow">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
+            </a>
+          {% endif %}
+          {% if section.settings.secondary_label != blank %}
+            <a href="{{ section.settings.secondary_link | default: routes.all_products_collection_url }}" class="sudha-button sudha-button--secondary">
+              {{ section.settings.secondary_label }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="sudha-homepage__hero-visual">
+        <div class="sudha-scene sudha-scene--hero">
+          {% if section.settings.hero_image != blank %}
+            {{
+              section.settings.hero_image
+              | image_url: width: 1400
+              | image_tag: class: 'sudha-scene__image', loading: 'lazy', widths: '480, 760, 980, 1200, 1400'
+            }}
+          {% else %}
+            <div class="sudha-scene__placeholder sudha-scene__placeholder--hero">
+              <div class="sudha-bottle sudha-bottle--large"></div>
+              <div class="sudha-coconut sudha-coconut--whole"></div>
+              <div class="sudha-coconut sudha-coconut--half"></div>
+              <div class="sudha-leaf sudha-leaf--one"></div>
+              <div class="sudha-leaf sudha-leaf--two"></div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-width">
+    <div class="sudha-feature-strip">
+      <div class="sudha-feature-strip__item">
+        <span class="sudha-feature-strip__icon">{{ 'icon-leaf.svg' | inline_asset_content }}</span>
+        <div>
+          <strong>100% Pure</strong>
+          <span>No additives</span>
+        </div>
+      </div>
+      <div class="sudha-feature-strip__item">
+        <span class="sudha-feature-strip__icon">{{ 'icon-dairy-free.svg' | inline_asset_content }}</span>
+        <div>
+          <strong>Cold Pressed</strong>
+          <span>Retains nutrients</span>
+        </div>
+      </div>
+      <div class="sudha-feature-strip__item">
+        <span class="sudha-feature-strip__icon">{{ 'icon-clipboard.svg' | inline_asset_content }}</span>
+        <div>
+          <strong>No Chemicals</strong>
+          <span>No preservatives</span>
+        </div>
+      </div>
+      <div class="sudha-feature-strip__item">
+        <span class="sudha-feature-strip__icon">{{ 'icon-plant.svg' | inline_asset_content }}</span>
+        <div>
+          <strong>Farm Fresh Quality</strong>
+          <span>Sourced with care</span>
+        </div>
+      </div>
+      <div class="sudha-feature-strip__item">
+        <span class="sudha-feature-strip__icon">{{ 'icon-heart.svg' | inline_asset_content }}</span>
+        <div>
+          <strong>Safe for Cooking</strong>
+          <span>&amp; skin rituals</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-width sudha-section sudha-section--products">
+    <div class="sudha-section__heading">
+      <span class="sudha-section__eyebrow">BESTSELLERS</span>
+      <h2>Our Popular Products</h2>
+    </div>
+
+    <div class="sudha-product-grid">
+      {% for index in (1..4) %}
+        {% liquid
+          assign image_key = 'product_image_' | append: index
+          assign title = product_titles[forloop.index0]
+          assign reviews = product_reviews[forloop.index0]
+          assign price = product_prices[forloop.index0]
+          assign product_image = section.settings[image_key]
+        %}
+        <article class="sudha-product-card">
+          <div class="sudha-product-card__media">
+            {% if forloop.first %}
+              <span class="sudha-product-card__tag">Bestseller</span>
+            {% endif %}
+            {% if product_image != blank %}
+              {{
+                product_image
+                | image_url: width: 700
+                | image_tag: class: 'sudha-product-card__image', loading: 'lazy', widths: '300, 500, 700'
+              }}
+            {% else %}
+              <div class="sudha-scene sudha-scene--product">
+                <div class="sudha-scene__placeholder sudha-scene__placeholder--product">
+                  <div class="sudha-bottle"></div>
+                  <div class="sudha-coconut sudha-coconut--card"></div>
+                  <div class="sudha-leaf sudha-leaf--card"></div>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+          <div class="sudha-product-card__body">
+            <h3>{{ title }}</h3>
+            <div class="sudha-rating">
+              <span class="sudha-rating__stars">★★★★★</span>
+              <span>({{ reviews }})</span>
+            </div>
+            <div class="sudha-price">₹{{ price }}</div>
+            <a href="{{ routes.all_products_collection_url }}" class="sudha-product-card__button">Add to Cart</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="page-width sudha-section sudha-section--reasons">
+    <div class="sudha-reason-intro">
+      <span class="sudha-section__eyebrow">WHY SUDHA OILS?</span>
+      <h2>Goodness in Every Drop</h2>
+    </div>
+    <div class="sudha-reason-grid">
+      <div class="sudha-reason-item">
+        <span>{{ 'icon-fire.svg' | inline_asset_content }}</span>
+        <strong>Supports healthy cooking</strong>
+      </div>
+      <div class="sudha-reason-item">
+        <span>{{ 'icon-heart.svg' | inline_asset_content }}</span>
+        <strong>Nourishes hair naturally</strong>
+      </div>
+      <div class="sudha-reason-item">
+        <span>{{ 'icon-dairy-free.svg' | inline_asset_content }}</span>
+        <strong>Moisturizes dry skin</strong>
+      </div>
+      <div class="sudha-reason-item">
+        <span>{{ 'icon-leaf.svg' | inline_asset_content }}</span>
+        <strong>Rich coconut aroma</strong>
+      </div>
+      <div class="sudha-reason-item">
+        <span>{{ 'icon-recycle.svg' | inline_asset_content }}</span>
+        <strong>Traditional extraction method</strong>
+      </div>
+      <div class="sudha-reason-item">
+        <span>{{ 'icon-account.svg' | inline_asset_content }}</span>
+        <strong>Daily use for the whole family</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-width sudha-section sudha-section--use-cases">
+    <div class="sudha-section__heading">
+      <span class="sudha-section__eyebrow">SHOP BY USE</span>
+      <h2>Find the Right Coconut Oil for You</h2>
+    </div>
+    <div class="sudha-use-grid">
+      {% for index in (1..6) %}
+        {% liquid
+          assign image_key = 'use_case_image_' | append: index
+          assign use_case_image = section.settings[image_key]
+          assign use_title = use_case_titles[forloop.index0]
+          assign use_text = use_case_descriptions[forloop.index0]
+        %}
+        <article class="sudha-use-card">
+          <div class="sudha-use-card__media">
+            {% if use_case_image != blank %}
+              {{
+                use_case_image
+                | image_url: width: 520
+                | image_tag: class: 'sudha-use-card__image', loading: 'lazy', widths: '240, 360, 520'
+              }}
+            {% else %}
+              <div class="sudha-use-card__placeholder">
+                <span class="sudha-use-card__icon">
+                  {% case forloop.index %}
+                    {% when 1 %}{{ 'icon-serving-dish.svg' | inline_asset_content }}
+                    {% when 2 %}{{ 'icon-leather.svg' | inline_asset_content }}
+                    {% when 3 %}{{ 'icon-heart.svg' | inline_asset_content }}
+                    {% when 4 %}{{ 'icon-account.svg' | inline_asset_content }}
+                    {% when 5 %}{{ 'icon-leaf.svg' | inline_asset_content }}
+                    {% else %}{{ 'icon-star.svg' | inline_asset_content }}
+                  {% endcase %}
+                </span>
+              </div>
+            {% endif %}
+          </div>
+          <div class="sudha-use-card__content">
+            <h3>{{ use_title }}</h3>
+            <p>{{ use_text }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="sudha-story-band">
+    <div class="page-width sudha-story-band__inner">
+      <div class="sudha-story-band__media">
+        {% if section.settings.story_image != blank %}
+          {{
+            section.settings.story_image
+            | image_url: width: 900
+            | image_tag: class: 'sudha-story-band__image', loading: 'lazy', widths: '420, 640, 900'
+          }}
+        {% else %}
+          <div class="sudha-scene sudha-scene--story">
+            <div class="sudha-scene__placeholder sudha-scene__placeholder--story">
+              <div class="sudha-coconut sudha-coconut--story"></div>
+              <div class="sudha-bottle sudha-bottle--story"></div>
+              <div class="sudha-leaf sudha-leaf--story"></div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+      <div class="sudha-story-band__copy">
+        <span class="sudha-section__eyebrow">OUR STORY</span>
+        <h2>{{ section.settings.story_heading }}</h2>
+        <div class="sudha-story-band__text">
+          {{ section.settings.story_text }}
+        </div>
+        <a href="{{ section.settings.story_link | default: routes.root_url }}" class="sudha-button sudha-button--primary">
+          <span>{{ section.settings.story_button_label }}</span>
+          <span class="sudha-button__arrow">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-width sudha-section sudha-section--testimonials">
+    <div class="sudha-section__heading">
+      <span class="sudha-section__eyebrow">WHAT OUR CUSTOMERS SAY</span>
+      <h2>Real rituals, real results</h2>
+    </div>
+    <div class="sudha-testimonial-grid">
+      <article class="sudha-testimonial-card">
+        <div class="sudha-rating__stars">★★★★★</div>
+        <p>Very pure and natural smell. Perfect for cooking and daily use.</p>
+        <strong>- Priya S.</strong>
+      </article>
+      <article class="sudha-testimonial-card">
+        <div class="sudha-rating__stars">★★★★★</div>
+        <p>Best coconut oil for hair massage. My hair feels so soft and strong.</p>
+        <strong>- Ananya R.</strong>
+      </article>
+      <article class="sudha-testimonial-card">
+        <div class="sudha-rating__stars">★★★★★</div>
+        <p>Excellent quality and packaging. Highly recommended for family wellness.</p>
+        <strong>- Karthik M.</strong>
+      </article>
+    </div>
+  </div>
+
+  <div class="sudha-cta-band">
+    <div class="page-width sudha-cta-band__inner">
+      <div class="sudha-cta-band__copy">
+        <h2>Bring Home the Purity of Coconut</h2>
+        <p>Choose Sudha Oils for a healthier you and your family.</p>
+      </div>
+      <a href="{{ routes.all_products_collection_url }}" class="sudha-button sudha-button--light">
+        <span>Shop Sudha Oils</span>
+        <span class="sudha-button__arrow">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sudha-homepage {
+    background:
+      radial-gradient(circle at top left, rgba(255, 214, 132, 0.22), transparent 28%),
+      radial-gradient(circle at bottom right, rgba(127, 149, 74, 0.14), transparent 22%),
+      #fffdf7;
+    color: #223217;
+  }
+
+  .sudha-homepage,
+  .sudha-homepage * {
+    box-sizing: border-box;
+  }
+
+  .sudha-homepage .page-width {
+    max-width: 128rem;
+  }
+
+  .sudha-homepage__hero {
+    padding: 1.6rem 0 0;
+  }
+
+  .sudha-homepage__hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr);
+    gap: 3.2rem;
+    align-items: center;
+    padding: 3.6rem 0 2.8rem;
+  }
+
+  .sudha-homepage__eyebrow,
+  .sudha-section__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: #5b7422;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .sudha-homepage__eyebrow-icon,
+  .sudha-homepage__eyebrow-icon svg {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .sudha-homepage__title,
+  .sudha-section__heading h2,
+  .sudha-reason-intro h2,
+  .sudha-story-band__copy h2,
+  .sudha-cta-band__copy h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.03em;
+    color: #20341a;
+  }
+
+  .sudha-homepage__title {
+    margin: 1.8rem 0;
+    font-size: clamp(4.5rem, 6vw, 7.4rem);
+    line-height: 0.98;
+  }
+
+  .sudha-homepage__title em {
+    color: #9a6728;
+    font-style: normal;
+  }
+
+  .sudha-homepage__title-accent {
+    color: #9a6728;
+  }
+
+  .sudha-homepage__intro {
+    max-width: 53rem;
+    color: #4d5348;
+    font-size: 2rem;
+    line-height: 1.7;
+  }
+
+  .sudha-homepage__intro p,
+  .sudha-story-band__text p {
+    margin: 0;
+  }
+
+  .sudha-homepage__actions {
+    display: flex;
+    gap: 1.6rem;
+    flex-wrap: wrap;
+    margin-top: 3.2rem;
+  }
+
+  .sudha-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    min-height: 5.4rem;
+    padding: 0 2.4rem;
+    border-radius: 1.3rem;
+    font-size: 1.55rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  }
+
+  .sudha-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 1.2rem 2.4rem rgba(50, 62, 24, 0.12);
+  }
+
+  .sudha-button__arrow,
+  .sudha-button__arrow svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .sudha-button--primary {
+    background: #5f7b24;
+    color: #fffef9;
+  }
+
+  .sudha-button--primary .sudha-button__arrow svg,
+  .sudha-button--light .sudha-button__arrow svg {
+    fill: currentColor;
+  }
+
+  .sudha-button--secondary {
+    border: 0.1rem solid rgba(79, 92, 54, 0.26);
+    background: rgba(255, 255, 255, 0.7);
+    color: #36412c;
+  }
+
+  .sudha-button--light {
+    background: #fff9ee;
+    color: #42551b;
+  }
+
+  .sudha-scene {
+    position: relative;
+    overflow: hidden;
+    border-radius: 3rem;
+    min-height: 100%;
+    background:
+      radial-gradient(circle at top left, rgba(255, 246, 215, 0.95), rgba(247, 229, 182, 0.7) 45%, rgba(233, 202, 142, 0.3) 100%),
+      linear-gradient(135deg, #fcf4de, #f0ddb4);
+    box-shadow: 0 2.4rem 6rem rgba(183, 154, 100, 0.24);
+  }
+
+  .sudha-scene--hero {
+    min-height: 58rem;
+  }
+
+  .sudha-scene__image,
+  .sudha-product-card__image,
+  .sudha-use-card__image,
+  .sudha-story-band__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .sudha-scene__placeholder {
+    position: absolute;
+    inset: 0;
+  }
+
+  .sudha-scene__placeholder:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 66% 46%, rgba(255, 255, 255, 0.5), transparent 22%),
+      radial-gradient(circle at 70% 25%, rgba(133, 155, 79, 0.18), transparent 18%),
+      radial-gradient(circle at 17% 74%, rgba(130, 154, 66, 0.16), transparent 18%);
+  }
+
+  .sudha-bottle,
+  .sudha-coconut,
+  .sudha-leaf {
+    position: absolute;
+  }
+
+  .sudha-bottle {
+    width: 12rem;
+    height: 26rem;
+    border-radius: 3rem 3rem 2rem 2rem;
+    background:
+      linear-gradient(180deg, rgba(210, 160, 65, 0.95), rgba(247, 232, 185, 0.9) 14%, rgba(238, 217, 158, 0.65) 45%, rgba(217, 183, 92, 0.82) 100%);
+    border: 0.5rem solid rgba(255, 251, 233, 0.75);
+    box-shadow: 0 2.4rem 3rem rgba(134, 104, 37, 0.16);
+  }
+
+  .sudha-bottle:before {
+    content: '';
+    position: absolute;
+    top: -2.1rem;
+    left: 2.8rem;
+    width: 6.2rem;
+    height: 3rem;
+    border-radius: 1rem 1rem 0 0;
+    background: linear-gradient(180deg, #d8af4e, #9d6f21);
+  }
+
+  .sudha-bottle:after {
+    content: '';
+    position: absolute;
+    inset: 7rem 2rem 3rem;
+    border-radius: 1.4rem;
+    background: rgba(255, 251, 241, 0.78);
+    box-shadow: inset 0 0 0 0.1rem rgba(111, 126, 57, 0.12);
+  }
+
+  .sudha-bottle--large {
+    right: 18%;
+    bottom: 8rem;
+    width: 15rem;
+    height: 34rem;
+  }
+
+  .sudha-coconut {
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 35%, #7b4e1d 0%, #5c3510 62%, #3b2008 100%);
+    box-shadow: 0 2rem 3rem rgba(97, 57, 18, 0.18);
+  }
+
+  .sudha-coconut:before {
+    content: '';
+    position: absolute;
+    inset: 13%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 48% 48%, #fffdf8 0%, #fff7eb 70%, #e3d6ba 100%);
+  }
+
+  .sudha-coconut--whole {
+    right: 1%;
+    bottom: 7rem;
+    width: 21rem;
+    height: 21rem;
+  }
+
+  .sudha-coconut--half {
+    left: 57%;
+    bottom: 5rem;
+    width: 11.5rem;
+    height: 11.5rem;
+  }
+
+  .sudha-leaf {
+    background: linear-gradient(180deg, #8cb236, #4e6e15);
+    clip-path: polygon(50% 0, 100% 100%, 50% 82%, 0 100%);
+    transform-origin: bottom center;
+    filter: drop-shadow(0 1rem 1.4rem rgba(83, 112, 18, 0.22));
+  }
+
+  .sudha-leaf--one {
+    right: -1rem;
+    top: 3rem;
+    width: 18rem;
+    height: 25rem;
+    transform: rotate(18deg);
+  }
+
+  .sudha-leaf--two {
+    left: 63%;
+    bottom: 9rem;
+    width: 12rem;
+    height: 18rem;
+    transform: rotate(-18deg);
+  }
+
+  .sudha-feature-strip {
+    margin-top: -2rem;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-radius: 2rem;
+    border: 0.1rem solid rgba(92, 103, 73, 0.12);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 1.2rem 3.2rem rgba(78, 87, 54, 0.08);
+    overflow: hidden;
+  }
+
+  .sudha-feature-strip__item {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 2rem 2.2rem;
+    min-height: 8rem;
+    border-right: 0.1rem solid rgba(92, 103, 73, 0.12);
+  }
+
+  .sudha-feature-strip__item:last-child {
+    border-right: 0;
+  }
+
+  .sudha-feature-strip__icon,
+  .sudha-feature-strip__icon svg,
+  .sudha-reason-item span,
+  .sudha-reason-item span svg,
+  .sudha-use-card__icon,
+  .sudha-use-card__icon svg {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .sudha-feature-strip__icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: #8d6d2d;
+  }
+
+  .sudha-feature-strip__item strong,
+  .sudha-feature-strip__item span,
+  .sudha-reason-item strong,
+  .sudha-use-card__content h3,
+  .sudha-product-card__body h3,
+  .sudha-testimonial-card strong {
+    display: block;
+  }
+
+  .sudha-feature-strip__item strong {
+    color: #394630;
+    font-size: 1.45rem;
+  }
+
+  .sudha-feature-strip__item span {
+    color: #6f7766;
+    font-size: 1.28rem;
+  }
+
+  .sudha-section {
+    padding: 6rem 0 0;
+  }
+
+  .sudha-section__heading,
+  .sudha-reason-intro {
+    text-align: center;
+    margin: 0 auto 3rem;
+    max-width: 70rem;
+  }
+
+  .sudha-section__heading h2,
+  .sudha-reason-intro h2,
+  .sudha-story-band__copy h2 {
+    margin: 1.2rem 0 0;
+    font-size: clamp(3.3rem, 4vw, 5.1rem);
+    line-height: 1.08;
+  }
+
+  .sudha-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.8rem;
+  }
+
+  .sudha-product-card,
+  .sudha-testimonial-card,
+  .sudha-use-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 0.1rem solid rgba(87, 98, 58, 0.09);
+    border-radius: 2rem;
+    overflow: hidden;
+    box-shadow: 0 1rem 2.8rem rgba(96, 101, 66, 0.08);
+  }
+
+  .sudha-product-card__media {
+    position: relative;
+    background: linear-gradient(180deg, #f7ecd0, #f3e6c5);
+    min-height: 25rem;
+  }
+
+  .sudha-product-card__tag {
+    position: absolute;
+    top: 1.4rem;
+    left: 1.4rem;
+    z-index: 1;
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    background: #5f7b24;
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .sudha-scene--product {
+    min-height: 25rem;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .sudha-scene__placeholder--product .sudha-bottle {
+    left: 40%;
+    bottom: 2.4rem;
+    width: 8rem;
+    height: 17rem;
+    transform: translateX(-50%);
+  }
+
+  .sudha-coconut--card {
+    left: 14%;
+    bottom: 2rem;
+    width: 8rem;
+    height: 8rem;
+  }
+
+  .sudha-leaf--card {
+    right: 10%;
+    bottom: 2rem;
+    width: 9rem;
+    height: 14rem;
+    transform: rotate(14deg);
+  }
+
+  .sudha-product-card__body {
+    padding: 1.8rem;
+    text-align: center;
+  }
+
+  .sudha-product-card__body h3 {
+    margin: 0 0 1rem;
+    font-size: 2rem;
+    line-height: 1.25;
+    color: #22311e;
+  }
+
+  .sudha-rating {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.7rem;
+    color: #7d846f;
+    font-size: 1.35rem;
+  }
+
+  .sudha-rating__stars {
+    color: #f3b531;
+    letter-spacing: 0.08em;
+    font-size: 1.6rem;
+  }
+
+  .sudha-price {
+    margin-top: 1rem;
+    color: #25371c;
+    font-weight: 700;
+    font-size: 2rem;
+  }
+
+  .sudha-product-card__button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 4.6rem;
+    margin-top: 1.6rem;
+    border-radius: 1.1rem;
+    background: #5f7b24;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .sudha-reason-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.2rem;
+    align-items: start;
+    padding: 1rem 0;
+  }
+
+  .sudha-reason-item {
+    text-align: center;
+    color: #5d614f;
+    padding: 1rem;
+  }
+
+  .sudha-reason-item span {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: #9a7a38;
+    margin-bottom: 1rem;
+  }
+
+  .sudha-reason-item strong {
+    font-size: 1.42rem;
+    line-height: 1.5;
+  }
+
+  .sudha-use-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+
+  .sudha-use-card {
+    min-height: 22rem;
+  }
+
+  .sudha-use-card__media {
+    height: 13rem;
+    background: linear-gradient(180deg, #f8edd5, #f3e2bd);
+  }
+
+  .sudha-use-card__placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: #8a6b2a;
+  }
+
+  .sudha-use-card__content {
+    padding: 1.6rem;
+  }
+
+  .sudha-use-card__content h3 {
+    margin: 0 0 0.6rem;
+    color: #22311e;
+    font-size: 1.85rem;
+  }
+
+  .sudha-use-card__content p {
+    margin: 0;
+    color: #6f7366;
+    font-size: 1.34rem;
+    line-height: 1.5;
+  }
+
+  .sudha-story-band {
+    margin-top: 6rem;
+    background:
+      linear-gradient(90deg, rgba(244, 237, 215, 0.95), rgba(255, 251, 241, 0.92)),
+      #faf3df;
+    padding: 0.8rem 0;
+  }
+
+  .sudha-story-band__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .sudha-story-band__media {
+    min-height: 31rem;
+  }
+
+  .sudha-scene--story {
+    min-height: 31rem;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .sudha-scene__placeholder--story .sudha-coconut--story {
+    left: 3rem;
+    bottom: 4rem;
+    width: 18rem;
+    height: 18rem;
+  }
+
+  .sudha-bottle--story {
+    left: 22rem;
+    bottom: 3rem;
+    width: 12rem;
+    height: 22rem;
+  }
+
+  .sudha-leaf--story {
+    left: 10rem;
+    bottom: 0.5rem;
+    width: 15rem;
+    height: 17rem;
+    transform: rotate(-24deg);
+  }
+
+  .sudha-story-band__copy {
+    padding: 3.6rem 0;
+  }
+
+  .sudha-story-band__text {
+    margin: 1.6rem 0 2.6rem;
+    color: #4b5342;
+    font-size: 1.8rem;
+    line-height: 1.75;
+    max-width: 58rem;
+  }
+
+  .sudha-testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.8rem;
+  }
+
+  .sudha-testimonial-card {
+    padding: 2.4rem;
+  }
+
+  .sudha-testimonial-card p {
+    margin: 1.2rem 0 1.6rem;
+    color: #50544b;
+    font-size: 1.65rem;
+    line-height: 1.7;
+  }
+
+  .sudha-testimonial-card strong {
+    color: #27361f;
+    font-size: 1.5rem;
+  }
+
+  .sudha-cta-band {
+    margin-top: 6rem;
+    background:
+      radial-gradient(circle at left center, rgba(140, 171, 68, 0.22), transparent 26%),
+      radial-gradient(circle at right center, rgba(248, 225, 171, 0.16), transparent 24%),
+      linear-gradient(90deg, #4a6320, #627d2a);
+    color: #fffdf7;
+  }
+
+  .sudha-cta-band__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2.4rem;
+    padding: 4.4rem 0;
+  }
+
+  .sudha-cta-band__copy h2 {
+    margin: 0 0 0.8rem;
+    color: inherit;
+    font-size: clamp(3rem, 4vw, 4.8rem);
+  }
+
+  .sudha-cta-band__copy p {
+    margin: 0;
+    color: rgba(255, 249, 235, 0.82);
+    font-size: 1.7rem;
+  }
+
+  @media screen and (max-width: 1199px) {
+    .sudha-product-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sudha-use-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .sudha-reason-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .sudha-feature-strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .sudha-feature-strip__item:nth-child(3) {
+      border-right: 0;
+    }
+  }
+
+  @media screen and (max-width: 989px) {
+    .sudha-homepage__hero-inner,
+    .sudha-story-band__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .sudha-scene--hero {
+      min-height: 48rem;
+    }
+
+    .sudha-cta-band__inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .sudha-testimonial-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .sudha-homepage__hero {
+      padding-top: 0;
+    }
+
+    .sudha-homepage__hero-inner {
+      gap: 2.2rem;
+      padding: 2.4rem 0 2rem;
+    }
+
+    .sudha-homepage__intro {
+      font-size: 1.7rem;
+    }
+
+    .sudha-homepage__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .sudha-button {
+      width: 100%;
+    }
+
+    .sudha-scene--hero {
+      min-height: 38rem;
+      border-radius: 2rem;
+    }
+
+    .sudha-bottle--large {
+      right: 18%;
+      width: 11.5rem;
+      height: 25rem;
+    }
+
+    .sudha-coconut--whole {
+      width: 15rem;
+      height: 15rem;
+      right: 2%;
+    }
+
+    .sudha-coconut--half {
+      width: 8rem;
+      height: 8rem;
+      left: 54%;
+    }
+
+    .sudha-leaf--one {
+      width: 12rem;
+      height: 17rem;
+    }
+
+    .sudha-leaf--two {
+      width: 8rem;
+      height: 12rem;
+    }
+
+    .sudha-feature-strip,
+    .sudha-product-grid,
+    .sudha-reason-grid,
+    .sudha-use-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sudha-feature-strip {
+      margin-top: 1.6rem;
+    }
+
+    .sudha-feature-strip__item {
+      border-right: 0;
+      border-bottom: 0.1rem solid rgba(92, 103, 73, 0.12);
+    }
+
+    .sudha-feature-strip__item:last-child {
+      border-bottom: 0;
+    }
+
+    .sudha-section {
+      padding-top: 4.2rem;
+    }
+
+    .sudha-section__heading h2,
+    .sudha-reason-intro h2,
+    .sudha-story-band__copy h2,
+    .sudha-cta-band__copy h2 {
+      font-size: 3.4rem;
+    }
+
+    .sudha-story-band {
+      margin-top: 4.2rem;
+    }
+
+    .sudha-story-band__copy {
+      padding: 2.4rem 0 3rem;
+    }
+
+    .sudha-cta-band {
+      margin-top: 4.2rem;
+    }
+
+    .sudha-cta-band__inner {
+      padding: 3rem 0;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Sudha Homepage",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_badge",
+      "label": "Hero badge",
+      "default": "100% PURE & NATURAL"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_heading",
+      "label": "Hero heading",
+      "default": "Pure Coconut Oil,\nMade for Everyday [accent]Wellness[/accent]"
+    },
+    {
+      "type": "richtext",
+      "id": "hero_text",
+      "label": "Hero text",
+      "default": "<p>Cold-pressed, natural coconut oils for cooking, hair care, skincare, and daily health.</p>"
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Primary button label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "primary_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary button label",
+      "default": "Explore Benefits"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image_1",
+      "label": "Product image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image_2",
+      "label": "Product image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image_3",
+      "label": "Product image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image_4",
+      "label": "Product image 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "use_case_image_1",
+      "label": "Use case image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "use_case_image_2",
+      "label": "Use case image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "use_case_image_3",
+      "label": "Use case image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "use_case_image_4",
+      "label": "Use case image 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "use_case_image_5",
+      "label": "Use case image 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "use_case_image_6",
+      "label": "Use case image 6"
+    },
+    {
+      "type": "text",
+      "id": "story_heading",
+      "label": "Story heading",
+      "default": "From Nature to Your Home"
+    },
+    {
+      "type": "richtext",
+      "id": "story_text",
+      "label": "Story text",
+      "default": "<p>At Sudha Oils, we believe purity is the key to wellness. Our coconut oils are made using traditional cold-pressed methods to retain natural goodness, aroma, and nutrients. Every drop is a promise of quality and care for you and your family.</p>"
+    },
+    {
+      "type": "text",
+      "id": "story_button_label",
+      "label": "Story button label",
+      "default": "Know Our Story"
+    },
+    {
+      "type": "url",
+      "id": "story_link",
+      "label": "Story button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "story_image",
+      "label": "Story image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sudha Homepage"
+    }
+  ]
+}
+{% endschema %}

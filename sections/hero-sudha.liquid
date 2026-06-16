@@ -1,0 +1,379 @@
+<section class="sudha-hero">
+  <div class="page-width">
+
+    <div class="sudha-hero-wrapper">
+
+      <div class="sudha-hero-content">
+
+        {% if section.settings.subheading != blank %}
+          <div class="sudha-subheading">
+            {{ section.settings.subheading }}
+          </div>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h1 class="sudha-heading">
+            {{ section.settings.heading }}
+          </h1>
+        {% endif %}
+
+        {% if section.settings.description != blank %}
+          <div class="sudha-description">
+            {{ section.settings.description }}
+          </div>
+        {% endif %}
+
+        <div class="sudha-buttons">
+
+          {% if section.settings.button_label != blank %}
+            <a href="{{ section.settings.button_link }}" class="sudha-btn-primary">
+              {{ section.settings.button_label }}
+              <span>→</span>
+            </a>
+          {% endif %}
+
+          {% if section.settings.secondary_button_label != blank %}
+            <a href="{{ section.settings.secondary_button_link }}" class="sudha-btn-secondary">
+              {{ section.settings.secondary_button_label }}
+            </a>
+          {% endif %}
+
+        </div>
+
+        <div class="sudha-stats">
+
+          {% for block in section.blocks %}
+            <div class="sudha-stat" {{ block.shopify_attributes }}>
+              <div class="sudha-stat-number">
+                {{ block.settings.number }}
+              </div>
+
+              <div class="sudha-stat-label">
+                {{ block.settings.label }}
+              </div>
+            </div>
+          {% endfor %}
+
+        </div>
+
+      </div>
+
+      <div class="sudha-hero-image">
+
+        {% if section.settings.hero_image != blank %}
+          {{
+            section.settings.hero_image
+            | image_url: width: 1200
+            | image_tag:
+            loading: 'lazy',
+            class: 'hero-main-image'
+          }}
+        {% endif %}
+
+        {% if section.settings.badge_text != blank %}
+          <div class="sudha-badge">
+            <span class="badge-dot"></span>
+            {{ section.settings.badge_text }}
+          </div>
+        {% endif %}
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+
+.sudha-hero{
+  background:#f5f0e7;
+  padding:90px 0;
+  overflow:hidden;
+}
+
+.sudha-hero-wrapper{
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  align-items:center;
+  gap:80px;
+}
+
+.sudha-subheading{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:30px;
+  color:#a17241;
+  font-size:12px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+}
+
+.sudha-subheading:before{
+  content:"";
+  width:28px;
+  height:1px;
+  background:#a17241;
+}
+
+.sudha-heading{
+  font-family: "Cormorant Garamond", serif;
+  font-size:90px;
+  line-height:0.95;
+  font-weight:300;
+  color:#2f2018;
+  margin:0 0 25px;
+}
+
+.sudha-description{
+  max-width:580px;
+  font-size:20px;
+  line-height:1.8;
+  color:#56453c;
+  margin-bottom:40px;
+}
+
+.sudha-buttons{
+  display:flex;
+  align-items:center;
+  gap:30px;
+  margin-bottom:70px;
+}
+
+.sudha-btn-primary{
+  background:#24130b;
+  color:#fff;
+  text-decoration:none;
+  padding:20px 35px;
+  border-radius:50px;
+  font-size:13px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-weight:600;
+  transition:.4s;
+}
+
+.sudha-btn-primary:hover{
+  transform:translateY(-3px);
+}
+
+.sudha-btn-primary span{
+  margin-left:8px;
+}
+
+.sudha-btn-secondary{
+  text-decoration:none;
+  color:#24130b;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  font-size:13px;
+  border-bottom:1px solid #24130b;
+  padding-bottom:8px;
+}
+
+.sudha-stats{
+  display:flex;
+  gap:60px;
+  border-top:1px solid #d8d0c7;
+  padding-top:35px;
+}
+
+.sudha-stat-number{
+  font-family:"Cormorant Garamond", serif;
+  font-size:55px;
+  color:#2f2018;
+  margin-bottom:8px;
+}
+
+.sudha-stat-label{
+  font-size:12px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#8b7c73;
+}
+
+.sudha-hero-image{
+  position:relative;
+}
+
+.hero-main-image{
+  width:100%;
+  display:block;
+  border-radius:28px;
+  box-shadow:0 20px 50px rgba(0,0,0,.08);
+}
+
+.sudha-badge{
+  position:absolute;
+  left:25px;
+  bottom:25px;
+  background:#fff;
+  border-radius:50px;
+  padding:18px 28px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:12px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#2f2018;
+}
+
+.badge-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#657445;
+}
+
+@media screen and (max-width: 990px){
+
+  .sudha-hero-wrapper{
+    grid-template-columns:1fr;
+    gap:50px;
+  }
+
+  .sudha-heading{
+    font-size:60px;
+  }
+
+  .sudha-description{
+    font-size:18px;
+  }
+
+}
+
+@media screen and (max-width: 749px){
+
+  .sudha-hero{
+    padding:60px 0;
+  }
+
+  .sudha-heading{
+    font-size:48px;
+  }
+
+  .sudha-buttons{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .sudha-stats{
+    flex-wrap:wrap;
+    gap:30px;
+  }
+
+  .sudha-badge{
+    font-size:10px;
+    letter-spacing:2px;
+    padding:14px 20px;
+  }
+
+}
+
+</style>
+
+{% schema %}
+{
+  "name": "Sudha Premium Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Top Text",
+      "default": "A HERITAGE OF PURITY"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Let Your Natural Beauty Shine"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>At Sudha Oils, we believe nature already holds the answer. Our 100% pure, virgin cold-pressed oils are crafted slowly preserving every nutrient, every aroma, every ritual handed down through generations.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Primary Button Label",
+      "default": "DISCOVER OUR STORY"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_label",
+      "label": "Secondary Button Label",
+      "default": "EXPLORE COLLECTIONS"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "WOOD-PRESSED · UNREFINED"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Statistic",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "default": "04"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "PURE OILS"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Sudha Premium Hero",
+      "blocks": [
+        {
+          "type": "stat"
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "number": "100%",
+            "label": "COLD PRESSED"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "number": "0",
+            "label": "CHEMICALS ADDED"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

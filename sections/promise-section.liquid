@@ -1,0 +1,288 @@
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<section class="promise-section">
+  <div class="page-width">
+
+    <div class="promise-header">
+
+      <div class="promise-title">
+
+        <span class="sub-title">
+          {{ section.settings.subtitle }}
+        </span>
+
+        <h2>
+          {{ section.settings.heading }}
+        </h2>
+
+      </div>
+
+      <div class="promise-content">
+        {{ section.settings.description }}
+      </div>
+
+    </div>
+
+    <div class="promise-grid">
+
+      {% for block in section.blocks %}
+        <div class="promise-card" {{ block.shopify_attributes }}>
+
+          <span class="number">
+            {{ block.settings.number }} —
+          </span>
+
+          <h3>
+            {{ block.settings.title }}
+          </h3>
+
+          <p>
+            {{ block.settings.content }}
+          </p>
+
+        </div>
+      {% endfor %}
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+
+.promise-section{
+  background: #fffaf2;
+  padding:100px 0;
+}
+
+.promise-header{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:center;
+  margin-bottom:70px;
+}
+
+.sub-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#9a6b3d;
+  margin-bottom:20px;
+  font-family:'Manrope',sans-serif;
+}
+
+.sub-title:before{
+  content:"";
+  width:22px;
+  height:1px;
+  background:#9a6b3d;
+}
+
+.promise-title h2{
+  font-family:'Fraunces',serif;
+  font-size:64px;
+  line-height:1.1;
+  font-weight:300;
+  color:#2e1408;
+  margin:0;
+}
+
+.promise-content{
+  font-family:'Manrope',sans-serif;
+  color:#6b5243;
+  font-size:18px;
+  line-height:1.8;
+}
+
+.promise-content p{
+  margin:0;
+}
+
+.promise-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  border:1px solid #ddd0c2;
+}
+
+.promise-card{
+  padding:35px 22px;
+  border-right:1px solid #ddd0c2;
+  transition: all 0.3s else-in;
+}
+
+.promise-card:hover{
+    background:#f1e7d5;
+}
+
+.promise-card:last-child{
+  border-right:none;
+}
+
+.number{
+  display:block;
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  color:#9a6b3d;
+  font-size:14px;
+  margin-bottom:25px;
+}
+
+.promise-card h3{
+  font-family:'Fraunces',serif;
+  font-size: 25px;
+  line-height:1.1;
+  color:#2e1408;
+  margin:0 0 15px;
+  font-weight:400;
+}
+
+.promise-card p{
+  font-family:'Manrope',sans-serif;
+  font-size:14px;
+  line-height:1.8;
+  color:#8a7568;
+  margin:0;
+}
+
+@media screen and (max-width: 990px){
+
+  .promise-header{
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+
+  .promise-title h2{
+    font-size:48px;
+  }
+
+  .promise-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media screen and (max-width: 749px){
+
+  .promise-section{
+    padding:60px 0;
+  }
+
+  .promise-title h2{
+    font-size:36px;
+  }
+
+  .promise-grid{
+    grid-template-columns:1fr;
+  }
+
+  .promise-card{
+    border-right:none;
+    border-bottom:1px solid #ddd0c2;
+  }
+
+  .promise-card:last-child{
+    border-bottom:none;
+  }
+
+}
+
+</style>
+
+{% schema %}
+{
+  "name": "Our Promise",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "OUR PROMISE"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Five quiet vows we make to nature."
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>From the seed to the bottle, every drop carries our commitment to purity. No shortcuts, no compromises — only the slow, ancient way of honoring what nature gives.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promise",
+      "name": "Promise Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "100% Natural"
+        },
+        {
+          "type": "textarea",
+          "id": "content",
+          "label": "Content",
+          "default": "Sourced directly from trusted farms, our seeds and nuts are nurtured without synthetic interventions."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Our Promise",
+      "blocks": [
+        {
+          "type": "promise"
+        },
+        {
+          "type": "promise",
+          "settings": {
+            "number": "02",
+            "title": "No Chemicals",
+            "content": "Free from solvents, additives or refining agents. Just the oil as nature intended."
+          }
+        },
+        {
+          "type": "promise",
+          "settings": {
+            "number": "03",
+            "title": "Cold Pressed",
+            "content": "Extracted at low temperatures using wooden ghani, preserving the soul of every seed."
+          }
+        },
+        {
+          "type": "promise",
+          "settings": {
+            "number": "04",
+            "title": "No Preservatives",
+            "content": "Bottled fresh in dark glass to retain potency without artificial shelf-life enhancers."
+          }
+        },
+        {
+          "type": "promise",
+          "settings": {
+            "number": "05",
+            "title": "Unrefined & Rich",
+            "content": "Nutrients, antioxidants and natural aromas preserved exactly as nature crafted them."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
